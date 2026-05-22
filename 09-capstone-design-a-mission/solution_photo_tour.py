@@ -30,7 +30,7 @@ LANDMARKS = {
 
 async def get_battery_percent(drone):
     async for bat in drone.telemetry.battery():
-        return bat.remaining_percent * 100
+        return bat.remaining_percent
 
 
 async def main():

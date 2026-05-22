@@ -1,6 +1,6 @@
 # Lesson 3 — Functions That Fly
 
-**Python concept:** function parameters and return values.
+**Python concept:** function parameters.
 **You'll end with:** a reusable `takeoff_to(drone, altitude)` function — and a script that uses it twice with different altitudes.
 
 ## The story

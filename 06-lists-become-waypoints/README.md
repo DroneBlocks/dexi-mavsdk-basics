@@ -47,8 +47,8 @@ Each tuple is `(north, east, down)`. All down values are `-3.0` because we're st
 ## What to do
 
 1. Open `06-lists-become-waypoints/starter.py`. Takeoff is already wired up.
-2. Find the `TODO` and create the `waypoints` list above.
-3. Write a `for` loop that flies to each waypoint:
+2. Find `TODO 1` and create the `waypoints` list above.
+3. At `TODO 2`, write a `for` loop that flies to each waypoint:
    ```python
    for north, east, down in waypoints:
        print(f"flying to N={north}, E={east}")

@@ -33,7 +33,7 @@ async def track_flight_mode(drone, live):
 # Stretch: a third stream keeps live["battery"] fresh
 async def track_battery(drone, live):
     async for bat in drone.telemetry.battery():
-        live["battery"] = bat.remaining_percent * 100
+        live["battery"] = bat.remaining_percent
 
 
 async def print_altitude(drone, live):

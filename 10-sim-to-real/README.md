@@ -19,6 +19,8 @@ That's it. Same `await drone.action.arm()`, same `await drone.offboard.set_posit
 
 ## What to do
 
+> **Note:** `mission.py` imports your helpers from `08-your-own-module/dexi_helpers.py` — the module you built in Lesson 8. If you skipped Lesson 8 (or didn't fill it in), copy the reference in first: `cp ../08-your-own-module/solution_dexi_helpers.py ../08-your-own-module/dexi_helpers.py`.
+
 ### Part 1: read config from the environment
 
 1. Open `10-sim-to-real/mission.py`.

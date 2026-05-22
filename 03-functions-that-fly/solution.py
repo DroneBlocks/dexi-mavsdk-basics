@@ -48,7 +48,18 @@ async def main():
             print("Connected!")
             break
 
+    # Part 1: first flight
     await takeoff_to(drone, 2.5)
+
+    print("Hovering for 5s...")
+    await asyncio.sleep(5)
+
+    print("Landing...")
+    await drone.action.land()
+    await asyncio.sleep(10)
+
+    # Part 2: reuse the same function at a different altitude — no copy-paste
+    await takeoff_to(drone, 4.0)
 
     print("Hovering for 5s...")
     await asyncio.sleep(5)

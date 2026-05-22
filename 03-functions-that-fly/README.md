@@ -13,7 +13,7 @@ Real programmers wrap details in **functions**. In this lesson you'll write `tak
 
 ### Part 1: refactor
 
-1. Open `03-functions-that-fly/starter.py`. It's the same flow as Lesson 2, but the takeoff lines are gone — replaced with a single `# TODO: call takeoff_to(...)`.
+1. Open `03-functions-that-fly/starter.py`. It's the same flow as Lesson 2, but the inline takeoff is gone. There are two `TODO`s: one to write the `takeoff_to` function, one to call it.
 2. Above `main()`, write the function:
    ```python
    async def takeoff_to(drone, altitude_m):
@@ -33,7 +33,7 @@ Add a second flight after landing:
 
 ```python
 await takeoff_to(drone, 4.0)
-await asyncio.sleep(3)
+await asyncio.sleep(5)
 await drone.action.land()
 ```
 

@@ -221,7 +221,7 @@ code {
 <!-- 1. COVER -->
 <div class="slide cover" id="slide-1">
   <div class="slide-inner">
-    <div class="slide-number">01 / 12</div>
+    <div class="slide-number">01 / 10</div>
     <div class="eyebrow">Lesson 1 of 10 · MAVSDK Basics</div>
     <h1>Hello, DEXI</h1>
     <div class="subtitle">The smallest possible program that says hello to a drone.</div>
@@ -229,32 +229,23 @@ code {
   </div>
 </div>
 
-<!-- 2. HOOK -->
+<!-- 2. HOOK + GOAL -->
 <div class="slide" id="slide-2">
   <div class="slide-inner">
-    <div class="slide-number">02 / 12</div>
-    <div class="section-label">The Hook</div>
+    <div class="slide-number">02 / 10</div>
+    <div class="section-label">The Big Idea</div>
     <h2>DEXI is a computer with rotors.</h2>
     <p class="big-line">Before you can fly it, you have to talk to it.</p>
-  </div>
-</div>
-
-<!-- 3. GOAL -->
-<div class="slide" id="slide-3">
-  <div class="slide-inner">
-    <div class="slide-number">03 / 12</div>
-    <div class="section-label">Today's Goal</div>
-    <h2>One Python program. The drone says hello.</h2>
     <div class="callout callout-green">
-      <p>End-to-end, in under 20 lines. <strong>No flying yet</strong> — just a handshake.</p>
+      <p>Today: one short Python program — under 20 lines — and the drone says hello back. <strong>No flying yet,</strong> just a handshake.</p>
     </div>
   </div>
 </div>
 
-<!-- 4. LAYER CAKE -->
-<div class="slide" id="slide-4">
+<!-- 3. LAYER CAKE -->
+<div class="slide" id="slide-3">
   <div class="slide-inner">
-    <div class="slide-number">04 / 12</div>
+    <div class="slide-number">03 / 10</div>
     <div class="section-label">The Layer Cake</div>
     <h2>You only ever touch the top.</h2>
     <div class="stack">
@@ -271,22 +262,22 @@ code {
   </div>
 </div>
 
-<!-- 5. HIDDEN HELPER -->
-<div class="slide" id="slide-5">
+<!-- 4. HIDDEN HELPER -->
+<div class="slide" id="slide-4">
   <div class="slide-inner">
-    <div class="slide-number">05 / 12</div>
+    <div class="slide-number">04 / 10</div>
     <div class="section-label">The Hidden Helper</div>
     <h2><code>mavsdk_server</code></h2>
-    <p class="big-line">A C++ process MAVSDK starts in the background.</p>
-    <p>It does the heavy MAVLink parsing — you write friendly Python.</p>
-    <div class="tiny-note">Run <code>ps aux | grep mavsdk</code> while your script is alive — you'll see it.</div>
+    <p class="big-line">A C++ program MAVSDK quietly starts in the background.</p>
+    <p>It does the heavy MAVLink work — so you get to write friendly Python.</p>
+    <div class="tiny-note">See it yourself: run <code>ps aux | grep mavsdk</code> while your script is alive. Not a stray — that's MAVSDK doing its job.</div>
   </div>
 </div>
 
-<!-- 6. THE CONNECTION STRING -->
-<div class="slide" id="slide-6">
+<!-- 5. THE CONNECTION STRING -->
+<div class="slide" id="slide-5">
   <div class="slide-inner">
-    <div class="slide-number">06 / 12</div>
+    <div class="slide-number">05 / 10</div>
     <div class="section-label">The Connection String</div>
     <h2>How Python finds the drone.</h2>
     <div class="anatomy">
@@ -306,13 +297,14 @@ code {
         </div>
       </div>
     </div>
+    <div class="tiny-note">Port 14550 is reserved for ground stations like QGroundControl — PX4 talks to both at once.</div>
   </div>
 </div>
 
-<!-- 7. udpin vs udpout -->
-<div class="slide" id="slide-7">
+<!-- 6. udpin vs udpout -->
+<div class="slide" id="slide-6">
   <div class="slide-inner">
-    <div class="slide-number">07 / 12</div>
+    <div class="slide-number">06 / 10</div>
     <div class="section-label">Listen vs. Reach Out</div>
     <h2>One word changes for real hardware.</h2>
     <div class="two-cards">
@@ -331,33 +323,12 @@ code {
   </div>
 </div>
 
-<!-- 8. PORT 14540 -->
-<div class="slide" id="slide-8">
+<!-- 7. THE DEMO -->
+<div class="slide" id="slide-7">
   <div class="slide-inner">
-    <div class="slide-number">08 / 12</div>
-    <div class="section-label">Why 14540?</div>
-    <h2>PX4 reserves two ports.</h2>
-    <div class="two-cards">
-      <div class="kw-card">
-        <div class="kw">14540</div>
-        <p>SDK / offboard control. <strong>This is us.</strong></p>
-      </div>
-      <div class="kw-card">
-        <div class="kw">14550</div>
-        <p>Ground stations like QGroundControl.</p>
-      </div>
-    </div>
-    <div class="tiny-note">PX4 happily talks to both at once.</div>
-  </div>
-</div>
-
-
-<!-- 9. THE DEMO -->
-<div class="slide" id="slide-9">
-  <div class="slide-inner">
-    <div class="slide-number">09 / 12</div>
+    <div class="slide-number">07 / 10</div>
     <div class="section-label">The Demo</div>
-    <h2>Three commands. One handshake.</h2>
+    <h2>Three steps. One handshake.</h2>
     <div class="demo-steps">
       <div class="demo-step">
         <div class="num">1</div>
@@ -375,10 +346,10 @@ code {
   </div>
 </div>
 
-<!-- 10. THE WIN -->
-<div class="slide" id="slide-10">
+<!-- 8. THE WIN -->
+<div class="slide" id="slide-8">
   <div class="slide-inner win">
-    <div class="slide-number">10 / 12</div>
+    <div class="slide-number">08 / 10</div>
     <div class="section-label">The Win</div>
     <h2>You should see this.</h2>
     <div class="code-block" style="text-align:left;">
@@ -389,10 +360,10 @@ code {
   </div>
 </div>
 
-<!-- 11. STRETCH -->
-<div class="slide" id="slide-11">
+<!-- 9. STRETCH -->
+<div class="slide" id="slide-9">
   <div class="slide-inner">
-    <div class="slide-number">11 / 12</div>
+    <div class="slide-number">09 / 10</div>
     <div class="section-label">Stretch Challenge</div>
     <h2>Ask the drone what firmware it's running.</h2>
     <div class="code-block">
@@ -403,10 +374,10 @@ code {
   </div>
 </div>
 
-<!-- 12. CLOSING -->
-<div class="slide cover" id="slide-12">
+<!-- 10. CLOSING -->
+<div class="slide cover" id="slide-10">
   <div class="slide-inner">
-    <div class="slide-number">12 / 12</div>
+    <div class="slide-number">10 / 10</div>
     <div class="eyebrow">Up Next</div>
     <h1>Lesson 2:<br>Your First Flight</h1>
     <div class="subtitle">This same drone takes off, hovers, and lands — all from Python.</div>
@@ -416,17 +387,15 @@ code {
 
 <div class="nav-dots" id="navDots">
   <button class="nav-dot active" data-slide="1" title="Cover"></button>
-  <button class="nav-dot" data-slide="2"  title="The Hook"></button>
-  <button class="nav-dot" data-slide="3"  title="Today's Goal"></button>
-  <button class="nav-dot" data-slide="4"  title="The Layer Cake"></button>
-  <button class="nav-dot" data-slide="5"  title="mavsdk_server"></button>
-  <button class="nav-dot" data-slide="6"  title="The connection string"></button>
-  <button class="nav-dot" data-slide="7"  title="udpin vs udpout"></button>
-  <button class="nav-dot" data-slide="8"  title="Why 14540"></button>
-  <button class="nav-dot" data-slide="9" title="The Demo"></button>
-  <button class="nav-dot" data-slide="10" title="The Win"></button>
-  <button class="nav-dot" data-slide="11" title="Stretch Challenge"></button>
-  <button class="nav-dot" data-slide="12" title="Up Next"></button>
+  <button class="nav-dot" data-slide="2"  title="The Big Idea"></button>
+  <button class="nav-dot" data-slide="3"  title="The Layer Cake"></button>
+  <button class="nav-dot" data-slide="4"  title="mavsdk_server"></button>
+  <button class="nav-dot" data-slide="5"  title="The connection string"></button>
+  <button class="nav-dot" data-slide="6"  title="udpin vs udpout"></button>
+  <button class="nav-dot" data-slide="7"  title="The Demo"></button>
+  <button class="nav-dot" data-slide="8"  title="The Win"></button>
+  <button class="nav-dot" data-slide="9"  title="Stretch Challenge"></button>
+  <button class="nav-dot" data-slide="10" title="Up Next"></button>
 </div>
 
 <script>

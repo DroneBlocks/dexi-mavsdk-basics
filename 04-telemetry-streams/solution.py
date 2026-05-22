@@ -30,12 +30,21 @@ async def track_flight_mode(drone, live):
         live["mode"] = str(mode)
 
 
+# Stretch: a third stream keeps live["battery"] fresh
+async def track_battery(drone, live):
+    async for bat in drone.telemetry.battery():
+        live["battery"] = bat.remaining_percent * 100
+
+
 async def print_altitude(drone, live):
     count = 0
     async for pos in drone.telemetry.position():
         count += 1
         if count % 10 == 0:
-            print(f"alt: {pos.relative_altitude_m:.2f} m  mode: {live['mode']}")
+            print(
+                f"alt: {pos.relative_altitude_m:.2f} m  "
+                f"mode: {live['mode']}  batt: {live['battery']:.0f}%"
+            )
 
 
 async def main():
@@ -53,12 +62,13 @@ async def main():
 
     await takeoff_to(drone, 2.5)
 
-    live = {"mode": "UNKNOWN"}
+    live = {"mode": "UNKNOWN", "battery": 0}
 
     try:
         await asyncio.wait_for(
             asyncio.gather(
                 track_flight_mode(drone, live),
+                track_battery(drone, live),
                 print_altitude(drone, live),
             ),
             timeout=15,

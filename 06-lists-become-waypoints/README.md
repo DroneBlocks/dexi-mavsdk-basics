@@ -63,9 +63,11 @@ Each tuple is `(north, east, down)`. All down values are `-3.0` because we're st
 
 ## ⚠️ The offboard rule you must not break
 
-> **In offboard mode, the drone needs a fresh setpoint at least every 0.5 seconds.** If setpoints stop arriving — your script crashes, hangs in a long calculation, sleeps too long — PX4 assumes your code died, drops out of offboard, and triggers a failsafe (typically a hold or a land). This is a safety feature, not a bug.
+> **In offboard mode, PX4 needs a fresh setpoint at least every 0.5 seconds.** If setpoints stop arriving, PX4 assumes your code died and triggers a failsafe (typically a hold or a land).
 
-In our loop, each call to `set_position_ned(...)` IS a fresh setpoint, and MAVSDK keeps the connection warm in the background while we sleep. That's fine for this lesson. But if you ever extend the script — say, you want to do a long calculation between waypoints — you need to keep streaming setpoints during that work. **A common pattern is a background coroutine that re-sends the current setpoint every 100ms.** You don't need it today; just know the rule exists.
+**MAVSDK handles this for you.** When you call `set_position_ned(...)`, MAVSDK streams that setpoint in the background at ~20 Hz — well above the 2 Hz minimum — and keeps streaming it until you send a new one or call `offboard.stop()`. Your script can sleep, wait on telemetry, or do computation; the heartbeat keeps flowing.
+
+The one way to break it: **your Python script dying.** A crash, a `Ctrl+C`, a hang — MAVSDK dies with the script, the heartbeat stops, and PX4 failsafes within about a second. That's the motivation for Lesson 7's `try / finally`.
 
 ## Two ways drones fly waypoints (a heads-up)
 

@@ -276,8 +276,8 @@ code {
 <span class="out">    (0.0, 0.0, -3.0),</span>
 <span class="out">]</span>
 <span class="out"> </span>
-<span class="out">for n, e, d in waypoints:</span>
-<span class="out">    await drone.offboard.set_position_ned(PositionNedYaw(n, e, d, 0.0))</span>
+<span class="out">for north, east, down in waypoints:</span>
+<span class="out">    await drone.offboard.set_position_ned(PositionNedYaw(north, east, down, 0.0))</span>
 <span class="out">    await asyncio.sleep(5)</span>
     </div>
     <div class="tiny-note"><code>PositionNedYaw</code> bundles a position with a yaw. <code>yaw=0.0</code> keeps the nose pointing north.</div>
@@ -305,7 +305,7 @@ code {
     <h2>Define the waypoints. Write the loop.</h2>
     <div class="demo-steps">
       <div class="demo-step"><div class="num">1</div><div class="text">At <code>TODO 1</code>, create the <code>waypoints</code> list (1 m square at 3 m up)</div></div>
-      <div class="demo-step"><div class="num">2</div><div class="text">At <code>TODO 2</code>, write a <code>for</code> loop calling <code>drone.offboard.set_position_ned(PositionNedYaw(n, e, d, 0.0))</code></div></div>
+      <div class="demo-step"><div class="num">2</div><div class="text">At <code>TODO 2</code>, write a <code>for</code> loop calling <code>drone.offboard.set_position_ned(PositionNedYaw(north, east, down, 0.0))</code></div></div>
       <div class="demo-step"><div class="num">3</div><div class="text">Run it</div></div>
     </div>
   </div>

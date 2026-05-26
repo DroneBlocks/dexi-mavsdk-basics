@@ -51,7 +51,7 @@ Each tuple is `(north, east, down)`. All down values are `-3.0` because we're st
 3. At `TODO 2`, write a `for` loop that flies to each waypoint:
    ```python
    for north, east, down in waypoints:
-       print(f"flying to N={north}, E={east}")
+       print(f"flying to N={north} E={east}")
        await drone.offboard.set_position_ned(PositionNedYaw(north, east, down, 0.0))
        await asyncio.sleep(5)   # we'll telemetry-wait in stretch
    ```

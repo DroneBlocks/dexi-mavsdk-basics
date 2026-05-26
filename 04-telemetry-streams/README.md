@@ -86,3 +86,9 @@ Add **battery** to the same line. You already have the pattern:
 3. Update the print in `print_altitude` to include `live['battery']`.
 
 Tip: the simulator pins battery near 100% — it doesn't drain. The real drone does.
+
+> Check your work against `solution.py` — it includes the battery stretch.
+
+## When you're done
+
+Open Lesson 5: `cd ../05-decisions-in-the-air`

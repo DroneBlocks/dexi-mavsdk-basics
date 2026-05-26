@@ -75,6 +75,8 @@ What you're doing here is called **offboard mode** — your code drives the dron
 
 `asyncio.sleep(5)` is a guess (sound familiar from Lesson 5?). Write `wait_until_position(drone, n, e, d, tolerance=0.3)` using `drone.telemetry.position_velocity_ned()`. Compare `position.north_m`, `position.east_m`, and `position.down_m` to the target.
 
+> Check your work against `solution.py` — it includes the `wait_until_position` stretch.
+
 ## Reference
 
 `~/dexi-mavsdk/missions/box_mission.py` does the same idea but in body frame (forward/right relative to the drone). Compare your script to it once you finish.

@@ -20,6 +20,22 @@ async def wait_until_altitude(drone, target_m, tolerance=0.3, timeout_s=30):
         print(f"timeout: didn't reach {target_m}m in {timeout_s}s")
 
 
+# Stretch: same idea as wait_until_altitude, but in 3D using position_velocity_ned
+async def wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30):
+    async def _loop():
+        async for pv in drone.telemetry.position_velocity_ned():
+            pos = pv.position
+            if (abs(pos.north_m - n) < tolerance and
+                    abs(pos.east_m - e) < tolerance and
+                    abs(pos.down_m - d) < tolerance):
+                print(f"reached N={n} E={e}")
+                return
+    try:
+        await asyncio.wait_for(_loop(), timeout=timeout_s)
+    except asyncio.TimeoutError:
+        print(f"timeout: didn't reach N={n} E={e} in {timeout_s}s")
+
+
 async def takeoff_to(drone, altitude_m):
     await drone.offboard.set_velocity_body(VelocityBodyYawspeed(0, 0, 0, 0))
     try:
@@ -68,7 +84,7 @@ async def main():
     for north, east, down in waypoints:
         print(f"flying to N={north} E={east}")
         await drone.offboard.set_position_ned(PositionNedYaw(north, east, down, 0.0))
-        await asyncio.sleep(5)
+        await wait_until_position(drone, north, east, down)
 
     try:
         await drone.offboard.stop()

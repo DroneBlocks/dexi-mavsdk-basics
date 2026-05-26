@@ -55,3 +55,7 @@ Try `wait_until_altitude(drone, 99.0, timeout_s=5)` after takeoff. You're asking
 3. The drone lands cleanly because the rest of `main()` — and the `land()` call — still gets to run.
 
 This is the difference between a `sleep` and a real wait: a real wait can fail without crashing your program.
+
+## When you're done
+
+Open Lesson 6: `cd ../06-lists-become-waypoints`

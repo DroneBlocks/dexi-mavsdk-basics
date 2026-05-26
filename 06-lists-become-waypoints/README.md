@@ -78,3 +78,7 @@ What you're doing here is called **offboard mode** — your code drives the dron
 ## Reference
 
 `~/dexi-mavsdk/missions/box_mission.py` does the same idea but in body frame (forward/right relative to the drone). Compare your script to it once you finish.
+
+## When you're done
+
+Open Lesson 7: `cd ../07-when-things-go-wrong`

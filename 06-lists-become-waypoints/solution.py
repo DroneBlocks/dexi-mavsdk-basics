@@ -21,7 +21,7 @@ async def wait_until_altitude(drone, target_m, tolerance=0.3, timeout_s=30):
 
 
 # Stretch: same idea as wait_until_altitude, but in 3D using position_velocity_ned
-async def wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30):
+async def wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30, settle_s=3.0):
     async def _loop():
         async for pv in drone.telemetry.position_velocity_ned():
             pos = pv.position
@@ -32,6 +32,8 @@ async def wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30):
                 return
     try:
         await asyncio.wait_for(_loop(), timeout=timeout_s)
+        # Let the drone settle at the waypoint before the next move
+        await asyncio.sleep(settle_s)
     except asyncio.TimeoutError:
         print(f"timeout: didn't reach N={n} E={e} in {timeout_s}s")
 

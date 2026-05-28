@@ -14,7 +14,7 @@ This lesson is short. The pattern is small. But this is the difference between a
 ```python
 try:
     await takeoff_to(drone, 3.0)
-    await fly_my_mission(drone)
+    await fly_box(drone)
 except Exception as e:
     print(f"mission failed: {e}")
 finally:

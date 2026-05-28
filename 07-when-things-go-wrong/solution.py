@@ -70,6 +70,8 @@ async def main():
 
     try:
         await takeoff_to(drone, 3.0)
+        # Break it on purpose: uncomment the next line and re-run — it still lands.
+        # raise RuntimeError("simulated failure")
         await fly_box(drone)
     except Exception as e:
         print(f"mission failed: {e}")

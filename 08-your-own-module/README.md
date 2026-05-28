@@ -15,13 +15,13 @@ The shorter form `from dexi_helpers import takeoff_to` does the same thing but l
 
 ## What to do
 
-1. Open `08-your-own-module/`. There's a `dexi_helpers.py` (mostly empty) and a `mission.py` (also mostly empty).
+1. Open `08-your-own-module/`. There's a `dexi_helpers.py` — an empty stub you'll fill in — and a ready-to-run `mission.py` that imports from it.
 2. Move your helpers into `dexi_helpers.py`:
    - `connect(address)` — returns a connected `drone`
    - `takeoff_to(drone, altitude_m)`
    - `wait_until_altitude(drone, target_m, tolerance=0.3, timeout_s=30)`
    - `safe_land(drone)`
-3. In `mission.py`, write a short flight script that uses them:
+3. Open `mission.py`. It's already written for you — notice how short it is, now that all the detail lives in your module:
    ```python
    from dexi_helpers import connect, takeoff_to, safe_land
 

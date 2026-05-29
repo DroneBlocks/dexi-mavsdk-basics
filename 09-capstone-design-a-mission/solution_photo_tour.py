@@ -3,10 +3,12 @@
 Lesson 9 — Capstone (one possible solution: Photo Tour)
 
 Mission description:
-    Fly to four named "landmarks" around the takeoff point at 3m altitude.
-    At each landmark, print the battery and "take a photo" (a placeholder
-    print for now — a future course will flash the DEXI LED and capture an
-    actual frame from the onboard camera). Then return home and land.
+    Fly 5m out to four named "landmarks" in cardinal directions at 3m
+    altitude. At each landmark, point the drone back toward the center
+    (using fly_to's yaw parameter — see Lesson 8 helpers), print the
+    battery, and "take a photo" (a placeholder print for now — a future
+    course will flash the DEXI LED and capture an actual frame from the
+    onboard camera). Then return home and land.
 """
 
 import asyncio
@@ -20,10 +22,10 @@ from solution_dexi_helpers import connect, takeoff_to, fly_to, safe_land
 
 
 LANDMARKS = {
-    "north_overlook": (3.0,  0.0, -3.0),
-    "east_garden":    (0.0,  3.0, -3.0),
-    "south_meadow":   (-3.0, 0.0, -3.0),
-    "west_pond":      (0.0, -3.0, -3.0),
+    "north_overlook": ( 5.0,  0.0, -3.0, 180.0),   # face South (toward center)
+    "east_garden":    ( 0.0,  5.0, -3.0, 270.0),   # face West
+    "south_meadow":   (-5.0,  0.0, -3.0,   0.0),   # face North
+    "west_pond":      ( 0.0, -5.0, -3.0,  90.0),   # face East
 }
 
 
@@ -47,9 +49,9 @@ async def main():
     try:
         await takeoff_to(drone, 3.0)
 
-        for name, (n, e, d) in LANDMARKS.items():
+        for name, (n, e, d, yaw) in LANDMARKS.items():
             print(f"flying to {name}...")
-            await fly_to(drone, n, e, d)
+            await fly_to(drone, n, e, d, yaw=yaw)
             battery = await get_battery_percent(drone)
             print(f"  arrived at {name} — battery {battery:.0f}%")
             await take_photo(drone, name)

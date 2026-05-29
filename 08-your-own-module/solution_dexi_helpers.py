@@ -64,8 +64,8 @@ async def takeoff_to(drone, altitude_m):
     await wait_until_altitude(drone, altitude_m)
 
 
-async def fly_to(drone, north, east, down):
-    await drone.offboard.set_position_ned(PositionNedYaw(north, east, down, 0.0))
+async def fly_to(drone, north, east, down, yaw=0.0):
+    await drone.offboard.set_position_ned(PositionNedYaw(north, east, down, yaw))
     try:
         await drone.offboard.start()   # safe to call again; swallow if already running
     except OffboardError:

@@ -13,7 +13,7 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 ### Easy
 
-**Photo Tour.** Pick four spots around the takeoff point. Use `fly_to` to visit each, define a tiny `take_photo` helper (just `print()` for now — a future course adds the real LED + camera), and return home.
+**Photo Tour.** Pick four spots around the takeoff point. Use `fly_to` (with a `yaw` so the drone faces the center at each spot), call a tiny `take_photo` helper (just `print()` for now — a future course adds the real LED + camera), and return home.
 
 **Search Pattern.** Fly a 4×4 grid at 4m altitude. Hover for 1 second at each grid cell. Land back at the start.
 
@@ -41,6 +41,7 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 1. Open `09-capstone-design-a-mission/mission.py`. It's a stub.
 2. Sketch your mission *in plain words* in a comment at the top of the file. Two or three sentences.
 3. Implement it. Use any helpers from Lesson 8 (copy `dexi_helpers.py` into this directory or import from `../08-your-own-module/`).
+   - **Extend a helper if your mission needs more.** The Photo Tour adds an optional `yaw` parameter to `fly_to` so the drone can face the center at each landmark — same toolbox, one new behavior.
 4. Run it. Watch it fly in the Unity sim.
 5. Capture a screenshot of the Unity sim mid-flight, or a short screen recording. Save it next to your `mission.py`.
 

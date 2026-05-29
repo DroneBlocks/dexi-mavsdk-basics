@@ -13,7 +13,7 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 ### Easy
 
-**Photo Tour.** Pick four spots around the takeoff point. Fly to each, hover for 3 seconds (pretend the drone is taking a picture), and return.
+**Photo Tour.** Pick four spots around the takeoff point. Use `fly_to` (with a `yaw` so the drone faces the center at each spot), call a tiny `take_photo` helper (just `print()` for now — a future course adds the real LED + camera), and return home.
 
 **Search Pattern.** Fly a 4×4 grid at 4m altitude. Hover for 1 second at each grid cell. Land back at the start.
 
@@ -33,7 +33,6 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 - **Use your `dexi_helpers.py` from Lesson 8.** Import what you need; don't repeat yourself.
 - **Use the `try/finally` pattern from Lesson 7.** Your drone must always land.
-- **Read at least one telemetry stream.** Even if it's just printing battery once.
 - **Keep `mission.py` under 80 lines.** If it's longer, more should go in helpers.
 
 ## What to do
@@ -41,8 +40,8 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 1. Open `09-capstone-design-a-mission/mission.py`. It's a stub.
 2. Sketch your mission *in plain words* in a comment at the top of the file. Two or three sentences.
 3. Implement it. Use any helpers from Lesson 8 (copy `dexi_helpers.py` into this directory or import from `../08-your-own-module/`).
+   - **Extend a helper if your mission needs more.** The Photo Tour adds an optional `yaw` parameter to `fly_to` so the drone can face the center at each landmark — same toolbox, one new behavior.
 4. Run it. Watch it fly in the Unity sim.
-5. Capture a screenshot of the Unity sim mid-flight, or a short screen recording. Save it next to your `mission.py`.
 
 > **Want to see a working example before you start?** Run `python3 solution_photo_tour.py` — it imports the filled-in helpers from `08-your-own-module/solution_dexi_helpers.py` and flies a four-landmark Photo Tour. Use it as inspiration, not a template to copy.
 >
@@ -52,12 +51,11 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 - [ ] Mission completes without crashing
 - [ ] Always lands (uses `try/finally`)
-- [ ] Reads at least one telemetry stream
 - [ ] Uses at least one helper from `dexi_helpers.py`
 - [ ] Comment at the top describes what the mission does
 - [ ] Code is under 80 lines
 
-A 4-out-of-6 is passing. A 6-out-of-6 with a creative mission is exceptional.
+A 3-out-of-5 is passing. A 5-out-of-5 with a creative mission is exceptional.
 
 ## What's next
 

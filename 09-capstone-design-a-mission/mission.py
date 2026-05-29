@@ -2,7 +2,7 @@
 """
 Lesson 9 — Capstone
 
-Mission description (in plain English):
+Mission description (in plain words):
     TODO: write 2-3 sentences describing what your drone does.
 
 Reuses helpers from Lesson 8.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 # Pull in helpers from Lesson 8
 sys.path.insert(0, str(Path(__file__).parent.parent / "08-your-own-module"))
-from dexi_helpers import connect, takeoff_to, safe_land
+from dexi_helpers import connect, takeoff_to, fly_to, safe_land
 
 
 async def main():

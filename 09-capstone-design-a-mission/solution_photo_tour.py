@@ -3,9 +3,12 @@
 Lesson 9 — Capstone (one possible solution: Photo Tour)
 
 Mission description:
-    Fly to four named "landmarks" around the takeoff point at 3m altitude.
-    Hover for 3 seconds at each (pretending to take a photo). Return home and land.
-    Print battery percentage at each landmark.
+    Fly 5m out to four named "landmarks" in cardinal directions at 3m
+    altitude. At each landmark, point the drone back toward the center
+    (using fly_to's yaw parameter — see Lesson 8 helpers), print the
+    battery, and "take a photo" (a placeholder print for now — a future
+    course will flash the DEXI LED and capture an actual frame from the
+    onboard camera). Then return home and land.
 """
 
 import asyncio
@@ -15,17 +18,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "08-your-own-module"))
 # Use the worked solution helpers so this script flies regardless of whether
 # the student has filled in their own dexi_helpers.py from Lesson 8.
-from solution_dexi_helpers import connect, takeoff_to, safe_land
-
-from mavsdk.offboard import OffboardError, PositionNedYaw
+from solution_dexi_helpers import connect, takeoff_to, fly_to, safe_land
 
 
 LANDMARKS = {
-    "north_overlook": (3.0, 0.0, -3.0),
-    "east_garden":    (0.0, 3.0, -3.0),
-    "south_meadow":   (-3.0, 0.0, -3.0),
-    "west_pond":      (0.0, -3.0, -3.0),
+    "north_overlook": ( 5.0,  0.0, -3.0, 180.0),   # face South (toward center)
+    "east_garden":    ( 0.0,  5.0, -3.0, 270.0),   # face West
+    "south_meadow":   (-5.0,  0.0, -3.0,   0.0),   # face North
+    "west_pond":      ( 0.0, -5.0, -3.0,  90.0),   # face East
 }
+
+
+async def take_photo(drone, name):
+    # Placeholder. In a future course we'll flash the DEXI LED and capture
+    # an actual frame from the onboard camera. For now, just print.
+    print(f"  📸 snap! [{name}]")
 
 
 async def get_battery_percent(drone):
@@ -42,28 +49,15 @@ async def main():
     try:
         await takeoff_to(drone, 3.0)
 
-        await drone.offboard.set_position_ned(PositionNedYaw(0, 0, -3, 0))
-        try:
-            await drone.offboard.start()
-        except OffboardError:
-            pass
-
-        for name, (n, e, d) in LANDMARKS.items():
+        for name, (n, e, d, yaw) in LANDMARKS.items():
             print(f"flying to {name}...")
-            await drone.offboard.set_position_ned(PositionNedYaw(n, e, d, 0))
-            await asyncio.sleep(5)
+            await fly_to(drone, n, e, d, yaw=yaw)
             battery = await get_battery_percent(drone)
-            print(f"  arrived at {name}. battery: {battery:.0f}%. snap!")
-            await asyncio.sleep(3)
+            print(f"  arrived at {name} — battery {battery:.0f}%")
+            await take_photo(drone, name)
 
         print("returning home...")
-        await drone.offboard.set_position_ned(PositionNedYaw(0, 0, -3, 0))
-        await asyncio.sleep(5)
-
-        try:
-            await drone.offboard.stop()
-        except OffboardError:
-            pass
+        await fly_to(drone, 0.0, 0.0, -3.0)
     finally:
         await safe_land(drone)
 

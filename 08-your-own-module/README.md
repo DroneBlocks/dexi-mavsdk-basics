@@ -47,19 +47,6 @@ Compare your `mission.py` to your Lesson 2 `starter.py`. The Lesson 2 script was
 
 You'll keep using `dexi_helpers.py` for the rest of the course (and beyond).
 
-## Stretch challenge
-
-Add type hints to every function in `dexi_helpers.py`:
-
-```python
-from mavsdk import System
-
-async def takeoff_to(drone: System, altitude_m: float) -> None:
-    ...
-```
-
-Type hints don't change how Python runs — they're notes for humans (and tools). Your editor will start helping you more once they're there.
-
 ## When you're done
 
 Open Lesson 9: `cd ../09-capstone-design-a-mission`

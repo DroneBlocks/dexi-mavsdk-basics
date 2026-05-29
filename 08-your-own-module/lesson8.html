@@ -251,7 +251,7 @@ code {
     <div class="two-cards">
       <div class="kw-card">
         <div class="kw">dexi_helpers.py</div>
-        <p>Your toolbox: <code>connect</code>, <code>takeoff_to</code>, <code>wait_until_altitude</code>, <code>safe_land</code>.</p>
+        <p>Your toolbox: <code>connect</code>, <code>takeoff_to</code>, <code>fly_to</code>, <code>safe_land</code>.</p>
       </div>
       <div class="kw-card">
         <div class="kw">mission.py</div>
@@ -269,7 +269,7 @@ code {
     <div class="section-label">Your Job — In the Code</div>
     <h2>Build your toolbox.</h2>
     <div class="demo-steps">
-      <div class="demo-step"><div class="num">1</div><div class="text">Move <code>connect</code>, <code>takeoff_to</code>, <code>wait_until_altitude</code>, <code>safe_land</code> into <code>dexi_helpers.py</code></div></div>
+      <div class="demo-step"><div class="num">1</div><div class="text">Move your six helpers — <code>connect</code>, <code>takeoff_to</code>, <code>wait_until_altitude</code>, <code>wait_until_position</code>, <code>fly_to</code>, <code>safe_land</code> — into <code>dexi_helpers.py</code></div></div>
       <div class="demo-step"><div class="num">2</div><div class="text">In <code>mission.py</code>: <code>from dexi_helpers import connect, takeoff_to, safe_land</code></div></div>
       <div class="demo-step"><div class="num">3</div><div class="text">Run <code>python3 mission.py</code></div></div>
     </div>
@@ -282,19 +282,20 @@ code {
   <div class="slide-inner win">
     <div class="slide-number">05 / 07</div>
     <div class="section-label">The Win — Run It</div>
-    <h2>Ten lines of intent.</h2>
+    <h2>A whole mission, in plain English.</h2>
     <div class="code-block" style="text-align:left;">
-<span class="ok">from dexi_helpers import connect, takeoff_to, safe_land</span>
+<span class="ok">from dexi_helpers import connect, takeoff_to, fly_to, safe_land</span>
 <span class="out"> </span>
 <span class="out">async def main():</span>
 <span class="out">    drone = await connect("udpin://0.0.0.0:14540")</span>
 <span class="out">    try:</span>
-<span class="out">        await takeoff_to(drone, 2.5)</span>
-<span class="out">        await asyncio.sleep(5)</span>
+<span class="out">        await takeoff_to(drone, 3.0)</span>
+<span class="out">        for north, east, down in waypoints:   # a 1 m square</span>
+<span class="out">            await fly_to(drone, north, east, down)</span>
 <span class="out">    finally:</span>
 <span class="out">        await safe_land(drone)</span>
     </div>
-    <p class="big-line">Lesson 2 was 50 lines of detail. This is ten lines of intent — same flight.</p>
+    <p class="big-line">Lesson 2 took 50 lines just to take off and land. This takes off, flies a square, and lands — in a handful of readable lines.</p>
   </div>
 </div>
 

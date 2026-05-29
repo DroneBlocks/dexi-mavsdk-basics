@@ -33,7 +33,6 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 - **Use your `dexi_helpers.py` from Lesson 8.** Import what you need; don't repeat yourself.
 - **Use the `try/finally` pattern from Lesson 7.** Your drone must always land.
-- **Read at least one telemetry stream.** Even if it's just printing battery once.
 - **Keep `mission.py` under 80 lines.** If it's longer, more should go in helpers.
 
 ## What to do
@@ -53,12 +52,11 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 - [ ] Mission completes without crashing
 - [ ] Always lands (uses `try/finally`)
-- [ ] Reads at least one telemetry stream
 - [ ] Uses at least one helper from `dexi_helpers.py`
 - [ ] Comment at the top describes what the mission does
 - [ ] Code is under 80 lines
 
-A 4-out-of-6 is passing. A 6-out-of-6 with a creative mission is exceptional.
+A 3-out-of-5 is passing. A 5-out-of-5 with a creative mission is exceptional.
 
 ## What's next
 

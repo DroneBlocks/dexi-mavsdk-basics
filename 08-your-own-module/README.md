@@ -37,7 +37,7 @@ The shorter form `from dexi_helpers import takeoff_to` does the same thing but l
        finally:
            await safe_land(drone)
    ```
-4. Run `python3 mission.py`. It should look almost like English.
+4. Run `python3 mission.py`. Each line says exactly what the drone does.
 
 > **Stuck or just want to see it work first?** Run `python3 solution.py` — it imports the filled-in helpers from `solution_dexi_helpers.py` and flies the same mission.
 

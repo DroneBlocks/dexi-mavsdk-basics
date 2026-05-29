@@ -39,7 +39,7 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 ## What to do
 
 1. Open `09-capstone-design-a-mission/mission.py`. It's a stub.
-2. Sketch your mission *in plain English* in a comment at the top of the file. Two or three sentences.
+2. Sketch your mission *in plain words* in a comment at the top of the file. Two or three sentences.
 3. Implement it. Use any helpers from Lesson 8 (copy `dexi_helpers.py` into this directory or import from `../08-your-own-module/`).
 4. Run it. Watch it fly in the Unity sim.
 5. Capture a screenshot of the Unity sim mid-flight, or a short screen recording. Save it next to your `mission.py`.

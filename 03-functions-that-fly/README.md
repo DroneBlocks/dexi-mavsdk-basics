@@ -41,7 +41,7 @@ Now you've reused the function with a different altitude. **That's the win.** On
 
 ## Why this matters
 
-Every helper you write in this course will look exactly like `takeoff_to`: an `async def`, a few `await`s inside, called from `main()`. By Lesson 8 you'll have a small library of these helpers, and your missions will read like English.
+Every helper you write in this course will look exactly like `takeoff_to`: an `async def`, a few `await`s inside, called from `main()`. By Lesson 8 you'll have a small library of these helpers, and your missions will read like a flight plan.
 
 ## Stretch challenge
 

@@ -13,7 +13,7 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 
 ### Easy
 
-**Photo Tour.** Pick four spots around the takeoff point. Fly to each, hover for 3 seconds (pretend the drone is taking a picture), and return.
+**Photo Tour.** Pick four spots around the takeoff point. Use `fly_to` to visit each, define a tiny `take_photo` helper (just `print()` for now — a future course adds the real LED + camera), and return home.
 
 **Search Pattern.** Fly a 4×4 grid at 4m altitude. Hover for 1 second at each grid cell. Land back at the start.
 

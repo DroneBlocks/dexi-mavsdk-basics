@@ -20,20 +20,24 @@ The shorter form `from dexi_helpers import takeoff_to` does the same thing but l
    - `connect(address)` — returns a connected `drone`
    - `takeoff_to(drone, altitude_m)`
    - `wait_until_altitude(drone, target_m, tolerance=0.3, timeout_s=30)`
+   - `wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30, settle_s=3.0)`
+   - `fly_to(drone, north, east, down)` — sends one waypoint and waits to arrive
    - `safe_land(drone)`
 3. Open `mission.py`. It's already written for you — notice how short it is, now that all the detail lives in your module:
    ```python
-   from dexi_helpers import connect, takeoff_to, safe_land
+   from dexi_helpers import connect, takeoff_to, fly_to, safe_land
 
    async def main():
        drone = await connect("udpin://0.0.0.0:14540")
        try:
-           await takeoff_to(drone, 2.5)
-           await asyncio.sleep(5)
+           await takeoff_to(drone, 3.0)
+           waypoints = [(1.0, 0.0, -3.0), (1.0, 1.0, -3.0), (0.0, 1.0, -3.0), (0.0, 0.0, -3.0)]
+           for north, east, down in waypoints:
+               await fly_to(drone, north, east, down)
        finally:
            await safe_land(drone)
    ```
-4. Run `python3 mission.py`. It should look almost like English.
+4. Run `python3 mission.py`. Each line says exactly what the drone does.
 
 > **Stuck or just want to see it work first?** Run `python3 solution.py` — it imports the filled-in helpers from `solution_dexi_helpers.py` and flies the same mission.
 

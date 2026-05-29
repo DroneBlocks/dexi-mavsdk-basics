@@ -41,7 +41,7 @@ Starting in Lesson 2, when your scripts arm and switch flight modes, you'll see 
 Received ack for not-existing command: 176! Ignoring... (mavlink_command_sender.cpp:304)
 ```
 
-That's `mavsdk_server` (the C++ helper above) talking to itself, not an error in your code. Here's what it means in plain English: **MAVSDK asked PX4 to switch flight modes, didn't hear back fast enough, sent the request again, and then both replies showed up.** MAVSDK only expected one reply, so it logs that it's ignoring the extra one. Your flight is fine — the command worked.
+That's `mavsdk_server` (the C++ helper above) talking to itself, not an error in your code. Here's what it means in plain terms: **MAVSDK asked PX4 to switch flight modes, didn't hear back fast enough, sent the request again, and then both replies showed up.** MAVSDK only expected one reply, so it logs that it's ignoring the extra one. Your flight is fine — the command worked.
 
 **Rule of thumb:** "Ignoring..." is a warning, not an error. Your script keeps running. Real errors stop your script with a Python traceback.
 

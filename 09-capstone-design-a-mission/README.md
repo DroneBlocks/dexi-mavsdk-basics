@@ -42,7 +42,6 @@ Pick one, modify one, or invent your own. Anything that's a real mission counts.
 3. Implement it. Use any helpers from Lesson 8 (copy `dexi_helpers.py` into this directory or import from `../08-your-own-module/`).
    - **Extend a helper if your mission needs more.** The Photo Tour adds an optional `yaw` parameter to `fly_to` so the drone can face the center at each landmark — same toolbox, one new behavior.
 4. Run it. Watch it fly in the Unity sim.
-5. Capture a screenshot of the Unity sim mid-flight, or a short screen recording. Save it next to your `mission.py`.
 
 > **Want to see a working example before you start?** Run `python3 solution_photo_tour.py` — it imports the filled-in helpers from `08-your-own-module/solution_dexi_helpers.py` and flies a four-landmark Photo Tour. Use it as inspiration, not a template to copy.
 >

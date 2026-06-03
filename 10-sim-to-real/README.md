@@ -70,13 +70,13 @@ flight **control** does too, because there's no global position to lean on:
   sitting on the ground.
 - `set_position_ned()` overcorrects on flow-derived position and lurches.
 
-So the real flight uses gentle **velocity** control with a soft position loop — but
-it's wrapped in `dexi_flow.py`, which exposes the **exact same functions as your
-Lesson 8 helper** (`connect`, `takeoff_to`, `fly_to`, `safe_land`). That's the real
-sim→real bridge: **your mission code doesn't change — you change one import.**
+So the real flight uses gentle **velocity** control with a soft position loop,
+wrapped in a helper module — **`dexi_flow_helpers.py`** (the same *idea* as the
+helper you build in Lesson 8, but written for real flow hardware). Your mission code
+stays short:
 
 ```python
-import dexi_flow as dexi      # ← the only change vs the sim (was: import dexi_helpers as dexi)
+import dexi_flow_helpers as dexi
 
 drone = await dexi.connect()
 await dexi.takeoff_to(drone, 1.0)             # climb to 1 m, then hold
@@ -84,7 +84,7 @@ await dexi.fly_to(drone, north, east, -1.0)   # NED: down = -1 m means 1 m up
 await dexi.safe_land(drone)
 ```
 
-`square_mission.py` flies a 1 m square with exactly these calls — validated on a real
+`square_mission.py` flies a 1 m square with these calls — validated on a real
 optical-flow DEXI (tight altitude, smooth heading). Run it on the drone with:
 
 ```bash

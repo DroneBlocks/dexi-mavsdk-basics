@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
-dexi_flow.py — real-hardware flight helpers for a GPS-denied optical-flow DEXI.
+dexi_flow_helpers.py — flight helper module for REAL optical-flow DEXI hardware.
 
-A DROP-IN for the sim helper (08-your-own-module/dexi_helpers.py): it exposes the
-SAME functions — connect, takeoff_to, fly_to, safe_land (plus wait_until_altitude /
-wait_until_position) — so your mission.py reads identically. To fly the real flow
-drone instead of the sim, change one line:  `import dexi_flow as dexi`.
+Like the sim lessons bundle their flight functions in a helper module, this is the
+helper for flying a real flow drone. It provides connect / takeoff_to / fly_to /
+safe_land so your mission code stays small and readable.
 
-Only the INSIDES differ. On a flow drone there's no GPS/global position, so the sim
-helper's action.takeoff() is refused and set_position_ned() lurches. This holds
-position with continuous gentle velocity setpoints + a soft position loop. A
-background controller keeps the drone parked on the last commanded point, so — like
-the sim — it holds between commands (an `await asyncio.sleep(...)` hovers in place).
+This is its own thing — written for real hardware, not the sim. On a flow drone
+there's no GPS/global position, so it drives gentle velocity setpoints with a soft
+position loop (a global-position takeoff/goto won't work without GPS). A background
+controller keeps the drone parked on the last commanded point, so it holds between
+commands (an `await asyncio.sleep(...)` hovers in place).
 
 Requires the indoor-flow config (px4 configurator "DEXI Indoor (Flow Only)" profile:
 optical flow + range height, GPS off, magnetometer off / gyro yaw).

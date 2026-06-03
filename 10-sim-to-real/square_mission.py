@@ -2,13 +2,12 @@
 """
 Take off and fly a 1 m square on a real optical-flow DEXI, then land.
 
-Reads just like a sim mission — same connect / takeoff_to / fly_to / safe_land
-calls as the Lesson 8 helper. The only difference is the import: `dexi_flow`
-provides those functions for real flow hardware (no GPS).
+Uses the dexi_flow_helpers module so the mission stays short: connect, take off,
+fly the four corners, land.
 """
 import asyncio
 
-import dexi_flow as dexi
+import dexi_flow_helpers as dexi
 
 ALTITUDE = 1.0          # hover height, meters
 SIDE = 1.0              # square side, meters

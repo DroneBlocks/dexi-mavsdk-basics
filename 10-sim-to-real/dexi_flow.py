@@ -1,46 +1,65 @@
 #!/usr/bin/env python3
 """
-dexi_flow.py — simple flight helpers for a GPS-denied optical-flow DEXI (MAVSDK).
+dexi_flow.py — real-hardware flight helpers for a GPS-denied optical-flow DEXI.
 
-Your mission code stays tiny:  connect -> takeoff -> goto / hold -> land.
-All the flow-specific control lives here: gentle velocity setpoints with a soft
-position loop. This is what flies on a real optical-flow DEXI (where the usual
-action.takeoff() / set_position_ned() don't, because there's no GPS).
+A DROP-IN for the sim helper (08-your-own-module/dexi_helpers.py): it exposes the
+SAME functions — connect, takeoff_to, fly_to, safe_land (plus wait_until_altitude /
+wait_until_position) — so your mission.py reads identically. To fly the real flow
+drone instead of the sim, change one line:  `import dexi_flow as dexi`.
 
-Assumes the drone is in the indoor-flow config (the px4 configurator
-"DEXI Indoor (Flow Only)" profile: optical flow + range height, mag off).
+Only the INSIDES differ. On a flow drone there's no GPS/global position, so the sim
+helper's action.takeoff() is refused and set_position_ned() lurches. This holds
+position with continuous gentle velocity setpoints + a soft position loop. A
+background controller keeps the drone parked on the last commanded point, so — like
+the sim — it holds between commands (an `await asyncio.sleep(...)` hovers in place).
+
+Requires the indoor-flow config (px4 configurator "DEXI Indoor (Flow Only)" profile:
+optical flow + range height, GPS off, magnetometer off / gyro yaw).
 """
 import asyncio
+
 from mavsdk import System
 from mavsdk.offboard import VelocityNedYaw, OffboardError
 
 ADDRESS = "udpout://127.0.0.1:14540"
 
-# Soft, indoor-safe control gains: commanded velocity = gain * position_error, capped.
+# Soft, indoor-safe gains: commanded velocity = gain * position_error, capped.
 KP, V_MAX = 0.6, 0.35        # horizontal (m/s per m of error, max m/s)
 KP_Z, VZ_MAX = 0.6, 0.30     # vertical, held off the range sensor
 
-# Latest telemetry, kept fresh by background tasks started in connect().
-_t = {"north": 0.0, "east": 0.0, "range": 0.0, "yaw": 0.0}
+_now = {"north": 0.0, "east": 0.0, "range": 0.0, "yaw": 0.0}                # latest telemetry
+_goal = {"north": 0.0, "east": 0.0, "alt": 0.0, "yaw": 0.0, "hold": False}  # point to hold
 
 
 def _clamp(value, limit):
     return max(-limit, min(limit, value))
 
 
+# --- telemetry, kept fresh by background tasks started in connect() ---
 async def _track_position(drone):
     async for pv in drone.telemetry.position_velocity_ned():
-        _t["north"], _t["east"] = pv.position.north_m, pv.position.east_m
+        _now["north"], _now["east"] = pv.position.north_m, pv.position.east_m
 
 
 async def _track_range(drone):
     async for d in drone.telemetry.distance_sensor():
-        _t["range"] = d.current_distance_m
+        _now["range"] = d.current_distance_m
 
 
 async def _track_yaw(drone):
     async for a in drone.telemetry.attitude_euler():
-        _t["yaw"] = a.yaw_deg
+        _now["yaw"] = a.yaw_deg
+
+
+# --- continuous controller: hold _goal with gentle velocity setpoints (~10 Hz) ---
+async def _controller(drone):
+    while True:
+        if _goal["hold"]:
+            vn = _clamp(KP * (_goal["north"] - _now["north"]), V_MAX)
+            ve = _clamp(KP * (_goal["east"] - _now["east"]), V_MAX)
+            vd = _clamp(KP_Z * (_now["range"] - _goal["alt"]), VZ_MAX)   # too high -> descend
+            await drone.offboard.set_velocity_ned(VelocityNedYaw(vn, ve, vd, _goal["yaw"]))
+        await asyncio.sleep(0.1)
 
 
 async def connect(address=ADDRESS):
@@ -58,55 +77,55 @@ async def connect(address=ADDRESS):
 
 def position(drone):
     """Current (north, east) in meters, relative to where the EKF started."""
-    return _t["north"], _t["east"]
+    return _now["north"], _now["east"]
 
 
-async def _drive(drone, north, east, altitude):
-    """One control step: gentle velocity toward (north, east) and `altitude`."""
-    vn = _clamp(KP * (north - _t["north"]), V_MAX)
-    ve = _clamp(KP * (east - _t["east"]), V_MAX)
-    vd = _clamp(KP_Z * (_t["range"] - altitude), VZ_MAX)   # too high -> descend
-    await drone.offboard.set_velocity_ned(VelocityNedYaw(vn, ve, vd, _t["yaw"]))
+async def wait_until_altitude(drone, target_m, tolerance=0.3, timeout_s=30):
+    """Wait until the rangefinder height is within `tolerance` of `target_m`."""
+    start = asyncio.get_event_loop().time()
+    while asyncio.get_event_loop().time() - start < timeout_s:
+        if abs(_now["range"] - target_m) < tolerance:
+            return
+        await asyncio.sleep(0.1)
 
 
-async def takeoff(drone, altitude=1.0, climb_rate=0.4):
-    """Arm and climb gently to `altitude` m above the floor, then steady out."""
+async def wait_until_position(drone, n, e, d, tolerance=0.3, timeout_s=30, settle_s=2.0):
+    """Wait until within `tolerance` of local (n, e), then settle briefly."""
+    start = asyncio.get_event_loop().time()
+    while asyncio.get_event_loop().time() - start < timeout_s:
+        if abs(_now["north"] - n) < tolerance and abs(_now["east"] - e) < tolerance:
+            await asyncio.sleep(settle_s)
+            return
+        await asyncio.sleep(0.1)
+
+
+async def takeoff_to(drone, altitude_m):
+    """Arm and climb gently to `altitude_m` above the floor, then hold."""
     async for health in drone.telemetry.health():
         if not health.is_armable:
             raise RuntimeError(
                 "Not ready to arm. Check: RC kill switch off, mode switch in POSCTL, "
                 "throttle down, battery charged.")
         break
-    await drone.offboard.set_velocity_ned(VelocityNedYaw(0, 0, 0, _t["yaw"]))
+    _goal.update(north=_now["north"], east=_now["east"], alt=altitude_m, yaw=_now["yaw"], hold=True)
+    await drone.offboard.set_velocity_ned(VelocityNedYaw(0, 0, 0, _now["yaw"]))
     await drone.action.arm()
     await drone.offboard.start()
-    while _t["range"] < altitude - 0.1:          # climb on the range sensor
-        await drone.offboard.set_velocity_ned(VelocityNedYaw(0, 0, -climb_rate, _t["yaw"]))
-        await asyncio.sleep(0.1)
-    await hold(drone, 3.0, altitude)             # pause to let optical flow settle
+    asyncio.ensure_future(_controller(drone))    # start driving/holding the goal
+    await wait_until_altitude(drone, altitude_m)
+    await asyncio.sleep(2.0)                      # let optical flow settle
 
 
-async def goto(drone, north, east, altitude=1.0, tolerance=0.2, timeout=20.0):
-    """Fly to local (north, east) at `altitude`; return when within `tolerance`."""
-    start = asyncio.get_event_loop().time()
-    while asyncio.get_event_loop().time() - start < timeout:
-        await _drive(drone, north, east, altitude)
-        if abs(north - _t["north"]) < tolerance and abs(east - _t["east"]) < tolerance:
-            return
-        await asyncio.sleep(0.1)
+async def fly_to(drone, north, east, down, yaw=0.0):
+    """Fly to local (north, east) at height `-down`, then hold there (NED: down<0 = up)."""
+    _goal.update(north=north, east=east, alt=-down, yaw=yaw, hold=True)
+    await wait_until_position(drone, north, east, down)
 
 
-async def hold(drone, seconds, altitude=1.0):
-    """Hold the current spot for `seconds`."""
-    north, east = _t["north"], _t["east"]
-    start = asyncio.get_event_loop().time()
-    while asyncio.get_event_loop().time() - start < seconds:
-        await _drive(drone, north, east, altitude)
-        await asyncio.sleep(0.1)
-
-
-async def land(drone):
-    """Stop offboard, land, and disarm."""
+async def safe_land(drone):
+    """Stop holding, land, and disarm."""
+    print("landing safely")
+    _goal["hold"] = False
     try:
         await drone.offboard.stop()
     except OffboardError:

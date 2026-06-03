@@ -1,0 +1,3 @@
+# flight-log scratch (telemetry captures, param snapshots) — not course content
+*.csv
+nav_config_*.txt

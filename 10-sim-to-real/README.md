@@ -60,6 +60,42 @@ When the day comes that you fly real hardware with code that worked in sim, run 
 - [ ] You have a Mode switch on the RC ready to take manual control
 - [ ] Someone else is watching the drone, not just you
 
+## Flying for real on an optical-flow DEXI
+
+The env-var trick above is the **sim** story. On a **GPS-denied optical-flow** DEXI
+(indoor, no GPS), the connection string isn't the *only* thing that changes — the
+flight **control** does too, because there's no global position to lean on:
+
+- `action.takeoff()` (NAV_TAKEOFF) is refused — the EKF has no horizontal lock while
+  sitting on the ground.
+- `set_position_ned()` overcorrects on flow-derived position and lurches.
+
+So the real flight uses gentle **velocity** control with a soft position loop,
+wrapped in a helper module — **`dexi_flow_helpers.py`** (the same *idea* as the
+helper you build in Lesson 8, but written for real flow hardware). Your mission code
+stays short:
+
+```python
+import dexi_flow_helpers as dexi
+
+drone = await dexi.connect()
+await dexi.takeoff_to(drone, 1.0)             # climb to 1 m, then hold
+await dexi.fly_to(drone, north, east, -1.0)   # NED: down = -1 m means 1 m up
+await dexi.safe_land(drone)
+```
+
+`square_mission.py` flies a 1 m square with these calls — validated on a real
+optical-flow DEXI (tight altitude, smooth heading). Run it on the drone with:
+
+```bash
+python3 square_mission.py
+```
+
+> **Config matters:** the drone must be in the indoor-flow setup — optical flow +
+> laser-range height, GPS off, and **magnetometer off** (gyro yaw; the onboard mag
+> glitches indoors). Apply the **"DEXI Indoor (Flow Only)"** profile in the px4
+> configurator first.
+
 ## What's next
 
 You finished the bridge from Python to a real autonomous drone. From here:

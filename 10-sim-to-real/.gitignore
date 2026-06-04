@@ -1,7 +1,0 @@
-# flight-log scratch (telemetry captures, param snapshots) — not course content
-*.csv
-nav_config_*.txt
-
-# session diagnostic scripts (kept locally, not lesson content) — the lesson uses
-# dexi_flow_helpers.py + square_mission.py
-flow_*.py
